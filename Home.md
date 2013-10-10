@@ -71,4 +71,33 @@ To create a multi-page app Chip provides routing which allows you to load up tem
 </html>
 ```
 
-When you go to this page you'll see "Hello!" and a link to the welcome page. That link will load up the welcome template from above.
+When you go to this page you'll see "Hello!" and a link to the welcome page. That link will load up the welcome template from above. And you can use hashes or HTML5 pushState.
+
+## Models, Controllers, Views
+
+### Models
+
+Chip allows you to build your own model layer. You can provide a service that loads and saves plain JavaScript objects and arrays, or you can create classes for each type of model object in your system and provide logic on the objects themselves.
+
+While some people want to be told exactly how to build everything in their app, models are as custom as the business logic that drives them. Chip may provide light-weight model capabilities in the future, but jQuery.ajax should do everything you need.
+
+### Controllers
+
+There are two types of controllers in Chip: page controllers and item controllers. They are basically the same in function, but it is nice to have some distinction between the two.
+
+Page controllers are loaded for each route that is matched and the template for that route is bound to it. If one has not been defined a plain object will be assigned as the page's controller.
+
+Item controllers are instantiated for each item in a data-repeat list and those elements are bound to the item controller. Each controller instance has the model and the element set on it.
+
+Both types of controllers provide data for the views that are bound to them. They also provide actions that the views can call on events such as on a button click or form submit. Controllers can trigger model loading, updates, and saving. They put model objects on themselves as properties that the view can bind to. For example, an account page controller may load the current user's information and store that user on itself like `this.user = loadedUserData`. Then the view can bind to is with `user.name` etc.
+
+### Views
+
+The views are straight up HTML. This HTML is bound to it's controller. Attributes in the HTML signal bind-points and allow for the HTML to be updated when the controller or model is changed. New binding types can be created easily, allowing for app-specific extensions to your application.
+
+Some examples of binding types are:
+* `data-repeat` which copies the element for each item in the array it references
+* `data-if` allows showing the element if the expression in the attribute is true or hides it if false
+* `data-src` will change the src attribute of an image as the model changes (e.g. `data-src="user.avatarUrl"`)
+
+These bindings are very similar to Angular.js directives and many work the same as Angular's equivalent. For a complete list with documentation see the [API](api) (coming soon).
