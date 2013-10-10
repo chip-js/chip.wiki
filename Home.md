@@ -100,4 +100,4 @@ Some examples of binding types are:
 * `data-if` allows showing the element if the expression in the attribute is true or hides it if false
 * `data-src` will change the src attribute of an image as the model changes (e.g. `data-src="user.avatarUrl"`)
 
-These bindings are very similar to Angular.js directives and many work the same as Angular's equivalent. For a complete list with documentation see the [API](api) (coming soon).
+These bindings are very similar to Angular.js directives and many work the same as Angular's equivalent. For a complete list with documentation see the [API](wiki/api) (coming soon).
