@@ -141,3 +141,11 @@ Some examples of binding types are:
 * `data-src` will change the src attribute of an image as the model changes (e.g. `data-src="user.avatarUrl"`)
 
 These bindings are very similar to Angular.js directives and many work the same as Angular's equivalent. For a complete list with documentation see the [API](wiki/api) (coming soon).
+
+A function that returns a valid jQuery element is what is needed to register a template. Templates can be stored in the page or provided as strings with your build-system. The following shows how you would retrieve a template within a script element using the name attribute. Note: Chip will do this automatically, looking for scripts with the attribute `type="text/html"` and adding them, but you can manually do this another way.
+
+```
+chip.template('userAccount', function() {
+  return $('script[type="text/html"][name="userAccount"]').clone()
+})
+```
