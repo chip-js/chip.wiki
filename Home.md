@@ -91,6 +91,46 @@ Item controllers are instantiated for each item in a data-repeat list and those 
 
 Both types of controllers provide data for the views that are bound to them. They also provide actions that the views can call on events such as on a button click or form submit. Controllers can trigger model loading, updates, and saving. They put model objects on themselves as properties that the view can bind to. For example, an account page controller may load the current user's information and store that user on itself like `this.user = loadedUserData`. Then the view can bind to is with `user.name` etc.
 
+An example controller might look like this:
+
+```
+chip.controller('userAccount', {
+  user: null,
+
+  setup: function() {
+    var self = this
+    User.loadMe(function(err, user) {
+      self.user = user
+      syncView()
+    })
+  },
+
+  saveUser: function() {
+    this.errors = null
+    var errors = this.user.validate()
+    if (errors) {
+      this.errors = errors
+    } else {
+      this.processing = true
+      var self = this
+      syncView()
+
+      this.user.save(function(err, user) {
+        self.processing = false
+        if (err) {
+          self.errors = [ err ]
+        } else {
+          self.user = user
+        }
+        syncView()
+      })
+    }
+  }
+})
+```
+
+You'll notice there are several calls to `syncView()` in the controller. This is required to make the HTML update after model changes. Some frameworks try to hide this necessary step by wrapping every asynchronous methods with their own (e.g. Angular's $timeout) but rather than trying (unsuccessfully) to hide it we eliminate a ton of complexity and custom framework knowledge by making you do this explicitly. The result is a smaller framework, less to learn, and fewer frustrations. It's all about tradeoffs, and we liked the tradeoff of calling `syncView()` much better than complicating the framework or writing boilerplate jQuery updates whenever a property changes.
+
 ### Views
 
 The views are straight up HTML. This HTML is bound to it's controller. Attributes in the HTML signal bind-points and allow for the HTML to be updated when the controller or model is changed. New binding types can be created easily, allowing for app-specific extensions to your application.
