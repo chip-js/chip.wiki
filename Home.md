@@ -40,7 +40,7 @@ To create a multi-page app Chip provides routing which allows you to load up tem
     }
     
     // Chip doesn't support hash urls right now, so this page needs to be delivered in a webserver pointing to the root of the repository
-    chip.route('/', 'home')
+    chip.route('/examples/simple2.html', 'home')
     chip.route('/welcome', 'welcome')
     chip.listen()
   </script>
