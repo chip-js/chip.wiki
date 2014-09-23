@@ -11,23 +11,23 @@ Download Chip and put it in a directory with the following HTML file.
 <header>
   <h1>My App</h1>
 </header>
-<div id="main" data-controller>
+<div id="main" bind-controller>
   <label>Name:</label>
-  <input type="text" data-value="name" placeholder="Enter a name here" autofocus>
-  <button data-click="window.alert(name)">Say it!</button>
-  <h2 data-if="name">Welcome <span data-text="name"></span>!</h2>
+  <input type="text" bind-value="name" placeholder="Enter a name here" autofocus>
+  <button bind-click="window.alert(name)">Say it!</button>
+  <h2 bind-if="name">Welcome <span bind-text="name"></span>!</h2>
 </div>
 </body>
 </html>
 ```
 
-You'll see that when you type a name in the text input the message on the page appears and updates as you type. You can probably guess what Chip is doing with the data-* attributes by their names. We'll talk more about those attributes later.
+You'll see that when you type a name in the text input the message on the page appears and updates as you type. You can probably guess what Chip is doing with the bind-* attributes by their names. We'll talk more about those attributes later.
 
 Like other popular frameworks, data is bound automatically in the page and is updated as it changes. Unlike other frameworks, Chip is small and simple.
 
 ## Routing
 
-To create a multi-page app Chip provides routing which allows you to load up templates and controllers for each page. You define a route a url and a name, then when you hit that URL in your app the template under that name will be displayed and the controller under that name (if any) will be bound to the template. The template will show up in an element designated with an attribute "data-route".
+To create a multi-page app Chip provides routing which allows you to load up templates and controllers for each page. You define a route a url and a name, then when you hit that URL in your app the template under that name will be displayed and the controller under that name (if any) will be bound to the template. The template will show up in an element designated with an attribute "bind-route".
 
 ```
 <html>
@@ -49,21 +49,21 @@ To create a multi-page app Chip provides routing which allows you to load up tem
 <header>
   <h1>My App</h1>
 </header>
-<div id="main" data-route>
+<div id="main" bind-route>
   <h1>An Error Occurred</h1>
   <p>You can place a message here to be displayed when JavaScript is turned off or there is a fatal JS error in the page. Or an HTML-only version of the page if you want!</p>
 </div>
 
 <script name="home" type="text/html">
-  <h1 data-text="message">message</h1>
+  <h1 bind-text="message">message</h1>
   <p>Go see a personal <a href="/welcome">welcome message</a></p>
 </script>
 
 <script name="welcome" type="text/html">
   <label>Name:</label>
-  <input type="text" data-value="name" placeholder="Enter a name here" autofocus>
-  <button data-click="window.alert(name)">Say it!</button>
-  <h2 data-if="name">Welcome <span data-text="name"></span>!</h2>
+  <input type="text" bind-value="name" placeholder="Enter a name here" autofocus>
+  <button on-click="window.alert(name)">Say it!</button>
+  <h2 bind-if="name">Welcome <span bind-text="name"></span>!</h2>
 </script>
 </body>
 </html>
@@ -81,11 +81,11 @@ While some people want to be told exactly how to build everything in their app, 
 
 ### Controllers
 
-Controllers are set for the page (for the data-route) as well as sections in the HTML. They are basically the same in function, but it is nice to have some distinction between the two.
+Controllers are set for the page (for the bind-route) as well as sections in the HTML. They are basically the same in function, but it is nice to have some distinction between the two.
 
 Page controllers are loaded for each route that is matched and the template for that route is bound to it. If one has not been defined a plain object will be assigned as the page's controller.
 
-Item controllers are instantiated for each item in a data-repeat list and those elements are bound to the item controller. Each controller instance has the model and the element set on it.
+Item controllers are instantiated for each item in a bind-repeat list and those elements are bound to the item controller. Each controller instance has the model and the element set on it.
 
 Both types of controllers provide data for the views that are bound to them. They also provide actions that the views can call on events such as on a button click or form submit. Controllers can trigger model loading, updates, and saving. They put model objects on themselves as properties that the view can bind to. For example, an account page controller may load the current user's information and store that user on itself like `this.user = loadedUserData`. Then the view can bind to is with `user.name` etc.
 
@@ -96,7 +96,7 @@ Controller.define('userAccount', function(controller) {
 
   User.loadMe(function(err, user) {
     controller.user = user
-    controller.syncView()
+    controller.sync()
   })
 
   controller.saveUser = function() {
@@ -106,7 +106,7 @@ Controller.define('userAccount', function(controller) {
       controller.errors = errors
     } else {
       controller.processing = true
-      controller.syncView()
+      controller.sync()
 
       controller.user.save(function(err, user) {
         controller.processing = false
@@ -115,23 +115,23 @@ Controller.define('userAccount', function(controller) {
         } else {
           controller.user = user
         }
-        controller.syncView()
+        controller.sync()
       })
     }
   }
 })
 ```
 
-You'll notice there are several calls to `controller.syncView()`. This is required to make the HTML update after data changes. Some frameworks try to hide this necessary step by wrapping every asynchronous method with their own (e.g. Angular's $timeout) but rather than trying to hide it we eliminate a ton of complexity and custom framework knowledge by letting you do this explicitly. The result is a smaller framework, less to learn, and fewer frustrations. It's all about tradeoffs, and we liked the tradeoff of calling `controller.syncView()` much better than complicating the framework or writing boilerplate jQuery updates whenever a property changes.
+You'll notice there are several calls to `controller.sync()`. This is required to make the HTML update after data changes. Some frameworks try to hide this necessary step by wrapping every asynchronous method with their own (e.g. Angular's $timeout) but rather than trying to hide it we eliminate a ton of complexity and custom framework knowledge by letting you do this explicitly. The result is a smaller framework, less to learn, and fewer frustrations. It's all about tradeoffs, and we liked the tradeoff of calling `controller.sync()` much better than complicating the framework or writing boilerplate jQuery updates whenever a property changes.
 
 ### Views
 
 The views are straight up HTML. This HTML is bound to it's controller. Attributes in the HTML signal bind-points and allow for the HTML to be updated when the controller or model is changed. New binding types can be created easily, allowing for app-specific extensions to your application.
 
 Some examples of binding types are:
-* `data-repeat` which copies the element for each item in the array it references
-* `data-if` allows showing the element if the expression in the attribute is true or hides it if false
-* `data-src` will change the src attribute of an image as the model changes (e.g. `data-src="user.avatarUrl"`)
+* `bind-repeat` which copies the element for each item in the array it references
+* `bind-if` allows showing the element if the expression in the attribute is true or hides it if false
+* `attr-src` will change the src attribute of an image as the model changes (e.g. `attr-src="user.avatarUrl"`)
 
 These bindings are very similar to Angular.js directives and many work the same as Angular's equivalent. For a complete list with documentation see the [API](https://rawgithub.com/teamsnap/chip/master/docs/src/bindings.html) (coming soon).
 
