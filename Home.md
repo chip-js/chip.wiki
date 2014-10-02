@@ -1,3 +1,11 @@
+* [[Quick start|quick-start]]
+* [[About Chip|about]]
+* [[Controllers explained|controllers]]
+* [[Overview of Chip|overview]]
+  * App
+  * Controller
+  * Bindings
+
 # Getting Started
 
 Download Chip and put it in a directory with the following HTML file.
