@@ -1,10 +1,10 @@
-* [[Quick start|quick-start]]
-* [[About Chip|about]]
-* [[Controllers explained|controllers]]
-* [[Overview of Chip|overview]]
-  * App
-  * Controller
-  * Bindings
+* [[Quick start|Quick Start]]
+* [[About Chip|About]]
+* [[Controllers explained|Controllers]]
+* [[Overview of Chip|Overview]]
+  * [[App|Overview#app]]
+  * [[Controller|Overview#controller]]
+  * [[Bindings|Overview#bindings]]
 
 # Getting Started
 
