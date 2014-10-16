@@ -1,3 +1,5 @@
+<img alt="Chip" src="http://www.disneyclips.com/imagesnewb/imageslwrakr01/clipchip.gif" width="100">
+
 * [[Quick start|Quick Start]]
 * [[About Chip|About]]
 * [[Controllers explained|Controllers]]
