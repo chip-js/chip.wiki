@@ -2,21 +2,31 @@ In this document you will learn what happens from the initial empty page loading
 
 ## Chip Components
 
-There are only 9 components that make up all of Chip. These few pieces allow you to do a lot. They are:
+There are 5 components that make up all of Chip. These few pieces allow you to do a lot. They are:
 
 Component  | Description
 ---------- | -------------------
 Template   | HTML. Plain, simple, unadulterated HTML.
-Binding    | A function registered to an attribute name. Run on elements that have the attribute.
-Controller | An object to store data and functions on. Bindings can make HTML change when controller data changes.
-Expression | A function compiled from text. This text often comes from HTML attributes. *Used by controller.*
-Filter     | A function that expressions can use to alter their return value. *Used by expression.*
-Observer   | An object which keeps track of the old value and new values returned from a function. *Used by controller.*
-Route      | An object storing a regular expression and a handler function. The regular expression matches certain URLs.
-Router     | An object that registers routes. Route handler functions are called when the URL matches the route.
+Controller | An object to store data and functions on for use in the Template.
+Binding    | A function registered to an attribute name. Bindings can make HTML change when controller data changes. It is the glue between the Template's HTML and the Controller.
+Routing    | Executes functions when certain URLs are navigated to.
 App        | Pulls the other components together into a single interface.
 
+## Template Flow
+
+Every time a template is inserted into your page it follows these steps:
+
+**Clone template**: your template is cloned to have a new one ready to insert.
+
+**Create controller**: a controller will be created to back your template.
+
+**Bind bindings**: each binding defined in your template will be run, setting up any bindings between the controller and the HTML.
+
+**Insert template**: your template is inserted into the page.
+
 ## Page Flow
+
+When your page first loads up it follows these steps:
 
 **Empty Page**: your Chip application starts off with a mostly empty HTML page. The page's job is to load the stylesheets and javascript the application needs to run.
 
@@ -26,6 +36,7 @@ App        | Pulls the other components together into a single interface.
 
 **Bindings processed**: your app will process the page, looking for attributes that have been registered with binding functions. When an attribute is found, the binding function is called.
 
-**Controller data watched**: most binding functions will take the value of the attribute and treat is as an expression. They pass this string value into either `controller.exec()` or `controller.watch()`. The first will run the expression against the controller once, returning the result. The second will run the expression against the controller and call a callback function every time the results of the expression change (e.g. whenever `controller.person.firstName` changes if the expression is `person.firstName`). The controller uses the expression component and the observer component to accomplish this.
+**Controller data used**: bindings will take the value of their attribute and use it as an expression. They pass this string expression to the controller to execute immediately or watch for changes in value to update the HTML.
 
-**Routing started**: you can call `app.listen()` when using routes. If you don't need multiple pages, you don't need to use the router component or call listen. Routing will then look at the URL and load templates into the first page element with the attribute `bind-route`.
+**Routing started**: if you are creating a multi-page app, you will start your app listening for URL changes. When a URL is matched, the template for that URL will go through the template flow and be inserted into the page.
+
